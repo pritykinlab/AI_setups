@@ -1,0 +1,19 @@
+# Never commit cluster datasets, outputs, credentials, or cached session state
+*.h5ad
+*.h5
+*.parquet
+*.ome.tif
+*.ome.tiff
+*.bam
+*.fastq
+*.fastq.gz
+*.log
+.slurm-codex.conf
+**/data/
+**/__pycache__/
+**/.ipynb_checkpoints/
+**/.codex/auth.json
+**/.codex/sessions/
+**/.ssh/
+*.pem
+id_ed25519*

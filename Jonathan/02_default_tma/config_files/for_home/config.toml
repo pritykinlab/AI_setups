@@ -1,0 +1,15 @@
+model = "gpt-6.1-sol"
+model_reasoning_effort = "high"
+
+[marketplaces.openai-bundled]
+source_type = "local"
+source = "/Genomics/argo/users/jm4859/.codex/.tmp/bundled-marketplaces/openai-bundled"
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
+[projects."/Genomics/pritykinlab/jonathan/cancer-xenium-analysis"]
+trust_level = "trusted"
+
+[projects."/Genomics/pritykinlab/jonathan/tma-xenium-analysis"]
+trust_level = "trusted"

@@ -1,0 +1,64 @@
+# ==========================================
+# Codex security settings
+# ==========================================
+
+default_permissions = "cancerln-restricted"
+approval_policy = "on-request"
+
+# Allow Codex to search the internet
+web_search = "live"
+model = "gpt-6.1-sol"
+model_reasoning_effort = "medium"
+
+[permissions.cancerln-restricted]
+description = "Restricted access to cancerln project"
+
+[permissions.cancerln-restricted.filesystem]
+# Slurm authentication dependencies
+"/var/lib/sss/pipes/nss" = "read"
+"/run/munge/munge.socket.2" = "read"
+
+# Allow Codex to execute its own runtime
+"/Genomics/argo/users/jm4859/.codex/packages/standalone/releases" = "read"
+
+# Deny filesystem access by default
+#":root" = "deny"
+
+# Allow basic system executables/libraries
+":minimal" = "read"
+
+# No default temporary directory access
+":tmpdir" = "deny"
+":slash_tmp" = "deny"
+
+# ------------------------------------------
+# cancerln project
+# ------------------------------------------
+
+"/Genomics/pritykinlab/jonathan/cancer-xenium-analysis" = "read"
+
+"/Genomics/pritykinlab/jonathan/cancer-xenium-analysis/code/codex" = "write"
+"/Genomics/pritykinlab/jonathan/cancer-xenium-analysis/notebooks/codex" = "write"
+"/Genomics/pritykinlab/jonathan/cancer-xenium-analysis/data/codex" = "write"
+"/Genomics/pritykinlab/jonathan/cancer-xenium-analysis/results/codex" = "write"
+
+# ------------------------------------------
+# Existing Conda environments (read only)
+# ------------------------------------------
+
+"/Genomics/argo/users/jm4859/miniconda3" = "read"
+"/Genomics/argo/users/jm4859/.conda/envs/jupyter" = "read"
+
+# ------------------------------------------
+# Network access for shell commands
+# ------------------------------------------
+
+[permissions.cancerln-restricted.network]
+enabled = true
+
+[marketplaces.openai-bundled]
+source_type = "local"
+source = "/Genomics/argo/users/jm4859/.codex/.tmp/bundled-marketplaces/openai-bundled"
+
+[plugins."visualize@openai-bundled"]
+enabled = true
