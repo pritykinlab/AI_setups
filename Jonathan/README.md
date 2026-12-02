@@ -1,6 +1,6 @@
 # Codex remote SSH + Princeton Argo — two example setups
 
-This archive contains **two independent GitHub-ready guides**, grounded in tested workflows and the supplied configuration files.
+Here are two examples of how to set up Codex to do work on the Argo cluster. Two directories for examples of how I set things up with two different projects. In the cancerln project, I am calling it the "restrictive" setup here because I specifically limited which folders and files within the project directory Codex can read and write to. Follow this guideline if you want these extra protections. For the TMA project, I did not impose such restrictions, therefore Codex has the ability to read and write any files in that project directory. Make sure to back up important files before trying either of these!
 
 | Guide | Filesystem isolation | Compute-node execution | Setup cost |
 |---|---|---|---|
